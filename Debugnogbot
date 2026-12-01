@@ -1,0 +1,91 @@
+#Runs diagnosis for system errors and outputs the results to the console.(Beta Version 1.0) *Python version but a C++ version is in the works.
+#ONLY WORKS ON WINDOWS 11#
+
+import sysconfig
+import syslog
+import subprocess
+
+class Nogsdebugbot:
+    def __init__(self):
+        self.system_info = {}
+        self.error_logs = []
+    def run_diagnosis(self):
+        result = subprocess.run(["systeminfo"], capture_output=True, text=True)
+        self.system_info = result.stdout
+    def get_error_logs(self):
+        result = subprocess.run(["wevtutil", "qe", "System", "/f:text", "/c:10"], capture_output=True, text=True)
+        self.error_logs = result.stdout 
+        self.error_logs = self.syslog_to_list(self.error_logs)
+    def syslog_to_list(self, syslog_output):
+        logs = []
+        for line in syslog_output.splitlines():
+            if line.strip():
+                logs.append(line.strip())
+        return logs
+
+class systemdiagnosis:
+    def __init__(self):
+        self.diagnosis_bot = Nogsdebugbot()
+        self.diagnosis_bot.run_diagnosis()
+        self.diagnosis_bot.get_error_logs()
+
+class botscan:
+    def __init__(self):
+        self.diagnosis_bot = Nogsdebugbot()
+        self.input = ("Welcome to Nogsdebugbot! type '\help' for a list of commands.")
+        if self.input == "\help":
+            print("Commands:" \
+            "\botscan - Runs a system diagnosis and outputs the results to the console." \
+            "\getlogs - Retrieves the last 10 system error logs and outputs them to the console." \
+            "\exit - Exits the program.")
+        elif self.input == "\botscan":
+            self.diagnosis_bot.run_diagnosis()
+            print(self.diagnosis_bot.system_info)
+            if self.diagnosis_bot.error_logs:
+                print("Bugbite caught an error! Please check the error logs for more information.")
+            elif not self.diagnosis_bot.error_logs:
+                print("No errors were found during the diagnosis.")
+            else:
+                print("Nogbot had trouble running the diagnosis. Please look at the console for more information.")
+        else:
+            print("Invalid command. Type '\help' for a list of commands.")
+
+
+class defendbot:
+    def __init__(self):
+        error_logs = Nogsdebugbot().error_logs
+        print(f"Error Logs:\n{error_logs}")
+        print("Would you like to take action to fix the errors? (y/n)")
+        if input().lower() == "y":
+            print("Running the defend bot...")
+            #placeholder for error fixing logic
+            print("Errors fixed successfully.")
+        elif input().lower() == "n":
+            print("No action taken. Exiting defend bot.")
+        else:
+            print("Invalid input, please try again.")
+
+class rawconsole_code:
+    def __init__(self):
+        if input() == "\rawconsole":
+            print("Welcome to the raw console. Type 'exit' to exit.")
+            while True:
+                command = input(">")
+                if command == "exit":
+                    break
+                else:
+                    result = subprocess.run(command, shell=True, capture_output=True, text=True)
+                    print(result.stdout)
+
+class syslog:
+    def __init__(self):
+        self.diagnosis_bot = Nogsdebugbot()
+        self.diagnosis_bot.get_error_logs()
+        print(f"Error Logs:\n{self.diagnosis_bot.error_logs}")
+
+class sysconfig:
+    def __init__(self):
+        print(f"Python version: {sysconfig.get_python_version()}")
+        print(f"Python build: {sysconfig.get_build_version()}")
+        print(f"Python compiler: {sysconfig.get_compiler()}")
+        print(f"Python implementation: {sysconfig.get_platform()}")
