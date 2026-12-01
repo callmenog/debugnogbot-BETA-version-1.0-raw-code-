@@ -1,0 +1,43 @@
+#Connect to another machine using wifi or direct usb c connection. (BETA 1.0)
+#Other machine must run the debugnog server script to accept connections. (BETA 1.0)
+
+from platform import machine
+import socket
+import wifi 
+user_input = input("Enter command: ")
+
+class Wireless_Connection:
+    def __init__(self, host, port):
+        self.host = host
+        self.port = port
+        self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.sock.connect((self.host, self.port))
+    def scanconnections(self):
+        if user_input == "/scanconnections":
+            self.input = input("Scan for connections? (y/n):")
+            if self.input == "y":
+                scan_networks = wifi.Cell.all('wlan0')
+                print("Available networks:")
+                for network in scan_networks:
+                    print(network.ssid)
+            elif self.input == "n":
+                print("Scan cancelled.")
+            else:
+                print("Invalid input")
+        else:
+            print("Invalid command")
+
+
+class Direct_Connection:
+    def __init__(self, host, port):
+        self.host = host
+        self.port = port
+        self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.sock.connect((self.host, self.port))
+        if self.sock is not None:
+            print("Connected to" + machine + "on port" + str(port))
+        elif self.sock is None:
+            print("Connection failed. Please check the host and port.")
+        else:
+            print("Unknown error occurred while trying to connect. Plese check the syslog for more information.")
+
