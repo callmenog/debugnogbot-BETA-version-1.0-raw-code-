@@ -1,0 +1,81 @@
+#receiving drivers for debugnog to allow machines to connect to you. Needed for wireless & direct connections (BETA 1.0)
+
+from multiprocessing.dummy import connection
+import os
+from platform import machine
+import sysconfig
+import sys
+from time import time
+user_input = input("Enter command: ")
+import port 
+
+class install_drivers:
+    def __init__(self):
+        self.input = input("Install drivers for debugnog? (y/n):")
+        if self.input == "y":
+         self.install = sysconfig.get_path('purelib')
+         self.install = self.install + "/Debugnog/portdrivers.py"
+         self.install = open(self.install, "w")
+         self.install.write("#This file is used to install drivers for debugnog to allow machines to connect to you. Needed for wireless & direct connections (BETA 1.0)\n")
+         self.install.write("import socket\n")
+         self.install.write("import wifi\n")
+         self.install.write("import usb\n")
+         self.install.write("import bluetooth\n")
+         self.install.write("import serial\n")
+         self.install.write("import os\n")
+         self.install.write("import sys\n")
+         self.install.write("import time\n")
+         self.install.write("import threading\n")
+         self.install.write("import queue\n")
+         self.install.write("import logging\n")
+        elif self.input == "n":
+            print("Driver installation cancelled.")
+        else:
+            print("Invalid input")
+
+        if self.install is not None:
+            print("Drivers installed successfully.")
+        else:
+            print("Driver installation failed. Please check the syslog for more information.")
+
+class launch:
+     def __init__(self, port):
+        self.port = port
+        self.launch = input("Launch debugnog server? (y/n):")
+        if self.launch == "y":
+            sys.exit(os.system("python Debugnog/server.py"))
+        elif self.launch == "n":
+            print("Server launch cancelled.")
+        else:
+            print("Invalid input")
+     def connection_ready(self):
+        self.connection_server == True 
+        while self.connection_server == True:
+            print("Waiting for a connection...")
+            time.sleep(5)
+        if connection == True:
+            print("Connection requested from" + machine + "on port" + str(port) + "type '/connect to [machine_name]' to connect to the machine/")
+            if user_input == "/connect to [machine_name]":
+                self.connect = input("Enter the machine name to connect to:")
+                if self.connect == "[machine_name]":
+                    print("Connecting to" + machine + "on port" + str(port) + "...")
+                    time.sleep(5)
+                    print("Connected to" + machine + "on port" + str(port) + ".")
+                else:
+                    print("Invalid machine name.")
+            elif user_input == "/n o connections":
+                print("No connections recived from" + machine + "on port" + str(port) + ".")
+            else:
+                print("Invalid command.")
+     def direct_connection(self):
+        self.direct = input("Direct connection requested from" + machine + "on port" + str(port) + ". Accept? (y/n):")
+        if self.direct == "y":
+            print("Direct connection accepted from" + machine + "on port" + str(port) + ".")
+        elif self.direct == "n":
+            print("Direct connection rejected from" + machine + "on port" + str(port) + ".")
+        else:
+            print("Invalid input.")
+
+    
+        
+
